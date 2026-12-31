@@ -1,34 +1,34 @@
-sku,name,category,packing,storage,active
-PA001,Spaghetti,Pasta,12 x 500 g,dry,yes
-PA002,Penne,Pasta,12 x 500 g,dry,yes
-PA003,Fusilli,Pasta,12 x 500 g,dry,yes
-PA004,Rigatoni,Pasta,12 x 500 g,dry,yes
-PA005,Linguine,Pasta,12 x 500 g,dry,yes
-PA006,Farfalle,Pasta,12 x 500 g,dry,yes
-PA007,Orecchiette,Pasta,12 x 500 g,dry,yes
-PA008,Tagliatelle,Pasta,12 x 500 g,dry,yes
-PA009,Paccheri,Pasta,12 x 500 g,dry,yes
-PA010,Bucatini,Pasta,12 x 500 g,dry,yes
-PA011,Conchiglie,Pasta,12 x 500 g,dry,yes
-PA012,Lasagne Sheets,Pasta,12 x 500 g,dry,yes
-PA013,Ditalini,Pasta,12 x 500 g,dry,yes
-PA014,Casarecce,Pasta,12 x 500 g,dry,yes
-PA015,Orzo,Pasta,12 x 500 g,dry,yes
-PA016,Whole Wheat Penne,Pasta,12 x 500 g,dry,yes
-PA017,Gluten Free Fusilli,Pasta,12 x 500 g,dry,yes
-PA018,Squid Ink Linguine,Pasta,12 x 500 g,dry,yes
-FB001,Butter Croissant,Frozen Bakery,1 x 40 pcs,frozen,yes
-FB002,Chocolate Croissant,Frozen Bakery,1 x 40 pcs,frozen,yes
-FB003,Mini Croissant,Frozen Bakery,1 x 40 pcs,frozen,yes
-FB004,Focaccia with Rosemary,Frozen Bakery,1 x 40 pcs,frozen,yes
-FB005,Ciabatta Roll,Frozen Bakery,1 x 40 pcs,frozen,yes
-FB006,Pizza Base 30 cm,Frozen Bakery,1 x 40 pcs,frozen,yes
-FB007,Apple Turnover,Frozen Bakery,1 x 40 pcs,frozen,yes
-FB008,Cinnamon Swirl,Frozen Bakery,1 x 40 pcs,frozen,yes
-CH001,Mozzarella Ball,Cheese,6 x 250 g,chilled,yes
-CH002,Burrata,Cheese,6 x 250 g,chilled,yes
-CH003,Ricotta,Cheese,6 x 250 g,chilled,yes
-CH004,Mascarpone,Cheese,6 x 250 g,chilled,yes
-CH005,Aged Hard Cheese Wedge,Cheese,6 x 250 g,chilled,yes
-CH006,Smoked Scamorza,Cheese,6 x 250 g,chilled,yes
-CH007,Old Sample Cheese,Cheese,6 x 250 g,chilled,no
+sku,name,brand,category,packing,storage,active
+PA001,Spaghetti,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA002,Penne,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA003,Fusilli,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA004,Rigatoni,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA005,Linguine,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA006,Farfalle,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA007,Orecchiette,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA008,Tagliatelle,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA009,Paccheri,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA010,Bucatini,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA011,Conchiglie,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA012,Lasagne Sheets,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA013,Ditalini,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA014,Casarecce,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA015,Orzo,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA016,Whole Wheat Penne,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA017,Gluten Free Fusilli,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+PA018,Squid Ink Linguine,Pastificio Esempio,Pasta,12 x 500 g,dry,yes
+FB001,Butter Croissant,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+FB002,Chocolate Croissant,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+FB003,Mini Croissant,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+FB004,Focaccia with Rosemary,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+FB005,Ciabatta Roll,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+FB006,Pizza Base 30 cm,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+FB007,Apple Turnover,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+FB008,Cinnamon Swirl,Forno Modello,Frozen Bakery,1 x 40 pcs,frozen,yes
+CH001,Mozzarella Ball,Caseificio Prova,Cheese,6 x 250 g,chilled,yes
+CH002,Burrata,Caseificio Prova,Cheese,6 x 250 g,chilled,yes
+CH003,Ricotta,Caseificio Prova,Cheese,6 x 250 g,chilled,yes
+CH004,Mascarpone,Caseificio Prova,Cheese,6 x 250 g,chilled,yes
+CH005,Aged Hard Cheese Wedge,Caseificio Prova,Cheese,6 x 250 g,chilled,yes
+CH006,Smoked Scamorza,Caseificio Prova,Cheese,6 x 250 g,chilled,yes
+CH007,Old Sample Cheese,Caseificio Prova,Cheese,6 x 250 g,chilled,no

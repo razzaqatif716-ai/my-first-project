@@ -15,16 +15,20 @@ from reportlab.pdfgen import canvas
 TITLE = "Product Catalogue"
 COMPANY = "Sample Foods"
 CONTACT = "hello@example.com"
+WEBSITE = "www.example.com"
 COLUMNS, ROWS = 4, 4
 PHOTO_FOLDER = Path(__file__).parent / "photos"
+COVER_PHOTO = PHOTO_FOLDER / "cover.jpg"  # optional
+BRANDS_FILE = Path(__file__).parent / "brands.csv"  # optional
 
 DARK, GREY, PALE = HexColor("#1F2A24"), HexColor("#6B736E"), HexColor("#F1F0EA")
+WHEAT = HexColor("#D9B45B")
 STORAGE_COLOURS = {
     "frozen": HexColor("#2F6DA8"),
     "chilled": HexColor("#2E8B7A"),
     "dry": HexColor("#A8752F"),
 }
-REQUIRED = ["sku", "name", "category", "packing", "storage", "active"]
+REQUIRED = ["sku", "name", "brand", "category", "packing", "storage", "active"]
 
 PAGE_W, PAGE_H = A4
 MARGIN, GAP, BANNER_H, FOOTER_H = 32, 10, 62, 34
@@ -61,22 +65,114 @@ def find_photo(sku):
     return None
 
 
-def draw_cover(pdf, groups):
+def load_brands(groups):
+    """Return (brand, introduction) pairs for brands that are in the catalogue."""
+    if not BRANDS_FILE.exists():
+        return []
+    used = {p["brand"] for items in groups.values() for p in items}
+    with open(BRANDS_FILE, newline="", encoding="utf-8-sig") as f:
+        rows = [(r["brand"].strip(), r["introduction"].strip())
+                for r in csv.DictReader(f)]
+    return [row for row in rows if row[0] in used]
+
+
+def draw_strands(pdf, bottom, top):
+    """Draw loose strands of pasta across the page."""
+    pdf.saveState()
+    area = pdf.beginPath()
+    area.rect(0, bottom, PAGE_W, top - bottom)
+    pdf.clipPath(area, stroke=0)
+    pdf.setStrokeColor(WHEAT)
+    pdf.setLineWidth(3.2)
+    middle, height = (bottom + top) / 2, top - bottom
+    for i in range(26):
+        shift = (i - 13) * 7.5 * height / 488
+        pdf.bezier(-20, middle + shift * 2.1,
+                   PAGE_W * 0.35, middle + height * 0.75 - shift * 1.6,
+                   PAGE_W * 0.6, middle - height * 0.75 + shift * 0.4,
+                   PAGE_W + 20, middle + shift * 1.9)
+    pdf.restoreState()
+
+
+def draw_cover(pdf):
     pdf.setFillColor(DARK)
     pdf.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
+    picture_bottom = PAGE_H * 0.42
+    if COVER_PHOTO.exists():
+        image = ImageReader(str(COVER_PHOTO))
+        w, h = image.getSize()
+        scale = max(PAGE_W / w, (PAGE_H - picture_bottom) / h)
+        pdf.saveState()
+        area = pdf.beginPath()
+        area.rect(0, picture_bottom, PAGE_W, PAGE_H - picture_bottom)
+        pdf.clipPath(area, stroke=0)
+        pdf.drawImage(image, (PAGE_W - w * scale) / 2,
+                      (PAGE_H + picture_bottom - h * scale) / 2, w * scale, h * scale)
+        pdf.restoreState()
+    else:
+        draw_strands(pdf, picture_bottom, PAGE_H)
     pdf.setFillColor(white)
-    pdf.setFont("Helvetica", 15)
-    pdf.drawString(MARGIN + 16, PAGE_H - 90, COMPANY)
-    pdf.setFont("Helvetica-Bold", 42)
-    y = PAGE_H - 330
-    for line in simpleSplit(TITLE, "Helvetica-Bold", 42, PAGE_W - 120):
-        pdf.drawString(MARGIN + 16, y, line)
-        y -= 48
-    pdf.setFont("Helvetica", 13)
+    y = picture_bottom - 74
+    pdf.setFont("Helvetica-Bold", 46)
+    for line in simpleSplit(TITLE, "Helvetica-Bold", 46, PAGE_W - 2 * MARGIN):
+        pdf.drawString(MARGIN, y, line)
+        y -= 50
+    pdf.setFont("Helvetica", 17)
+    pdf.drawString(MARGIN, 48, COMPANY)
+    pdf.showPage()
+
+
+def draw_contents(pdf, groups, starts, page):
+    draw_page_frame(pdf, "Contents", page)
+    y = PAGE_H - BANNER_H - 56
     for category, items in groups.items():
-        y -= 22
-        pdf.drawString(MARGIN + 16, y, f"{category}  ({len(items)})")
-    pdf.drawString(MARGIN + 16, 60, CONTACT)
+        pdf.setFillColor(DARK)
+        pdf.setFont("Helvetica-Bold", 15)
+        pdf.drawString(MARGIN, y, category)
+        pdf.drawRightString(PAGE_W - MARGIN, y, str(starts[category]))
+        pdf.setFillColor(GREY)
+        pdf.setFont("Helvetica", 10)
+        pdf.drawString(MARGIN, y - 15, f"{len(items)} products")
+        pdf.linkRect("", category, (MARGIN, y - 22, PAGE_W - MARGIN, y + 16),
+                     relative=0, Border="[0 0 0]")
+        y -= 46
+    y -= 6
+    pdf.setFont("Helvetica-Bold", 10)
+    x = MARGIN
+    for storage, colour in STORAGE_COLOURS.items():
+        pdf.setFillColor(colour)
+        pdf.rect(x, y, 9, 9, stroke=0, fill=1)
+        pdf.drawString(x + 14, y + 1, storage.capitalize())
+        x += 80
+    pdf.showPage()
+
+
+def draw_brands(pdf, brands, page):
+    draw_page_frame(pdf, "Our brands", page)
+    y = PAGE_H - BANNER_H - 56
+    for brand, introduction in brands:
+        pdf.setFillColor(DARK)
+        pdf.setFont("Helvetica-Bold", 15)
+        pdf.drawString(MARGIN, y, brand)
+        pdf.setFillColor(GREY)
+        pdf.setFont("Helvetica", 11)
+        for line in simpleSplit(introduction, "Helvetica", 11, PAGE_W * 0.7)[:3]:
+            y -= 17
+            pdf.drawString(MARGIN, y, line)
+        y -= 42
+    pdf.showPage()
+
+
+def draw_back(pdf):
+    pdf.setFillColor(DARK)
+    pdf.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
+    draw_strands(pdf, PAGE_H * 0.7, PAGE_H)
+    pdf.setFillColor(white)
+    pdf.setFont("Helvetica-Bold", 30)
+    pdf.drawString(MARGIN, 128, COMPANY)
+    pdf.setFont("Helvetica", 14)
+    pdf.drawString(MARGIN, 96, CONTACT)
+    pdf.drawString(MARGIN, 74, WEBSITE)
     pdf.showPage()
 
 
@@ -93,7 +189,7 @@ def draw_page_frame(pdf, category, page):
 
 
 def draw_card(pdf, item, x, top):
-    photo_h = CARD_H - 62
+    photo_h = CARD_H - 72
     photo = find_photo(item["sku"])
     if photo:
         pdf.drawImage(ImageReader(str(photo)), x, top - photo_h, CARD_W, photo_h,
@@ -126,24 +222,40 @@ def draw_card(pdf, item, x, top):
     pdf.setFillColor(GREY)
     pdf.setFont("Helvetica", 8)
     pdf.drawString(x, y - 12, item["packing"])
+    pdf.drawString(x, y - 22, item["brand"])
 
 
 def build(source, output):
     groups = load_products(source)
+    brands = load_brands(groups)
+    per_page = COLUMNS * ROWS
+    first = 4 if brands else 3
+    starts, page = {}, first
+    for category, items in groups.items():
+        starts[category] = page
+        page += -(-len(items) // per_page)
+
     pdf = canvas.Canvas(str(output), pagesize=A4)
     pdf.setTitle(f"{COMPANY} - {TITLE}")
-    draw_cover(pdf, groups)
-    page, per_page = 1, COLUMNS * ROWS
+    draw_cover(pdf)
+    draw_contents(pdf, groups, starts, 2)
+    if brands:
+        draw_brands(pdf, brands, 3)
+    page = first
     for category, items in groups.items():
+        pdf.bookmarkPage(category)
+        pdf.addOutlineEntry(category, category)
         for start in range(0, len(items), per_page):
-            page += 1
             draw_page_frame(pdf, category, page)
             for i, item in enumerate(items[start:start + per_page]):
                 row, col = divmod(i, COLUMNS)
                 draw_card(pdf, item, MARGIN + col * (CARD_W + GAP),
                           PAGE_H - BANNER_H - 14 - row * (CARD_H + GAP))
             pdf.showPage()
+            page += 1
+    draw_back(pdf)
     pdf.save()
+
     products = [p for items in groups.values() for p in items]
     no_photo = [p["sku"] for p in products if not find_photo(p["sku"])]
     print(f"Created {output}: {len(products)} products, {page} pages")
